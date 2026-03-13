@@ -13,7 +13,7 @@ const role = require("../middleware/roleMiddleware");
 
 // Get all users (admin + user)
 router.get("/", auth, getUsers);
-
+ 
 // ADMIN ONLY
 router.post("/add-user", auth, role("admin"), addUser);
 router.put("/:id", auth, role("admin"), updateUser);

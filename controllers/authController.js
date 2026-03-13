@@ -48,9 +48,11 @@ exports.login = async (req, res) => {
 
     // compare password
     const isMatch = await bcrypt.compare(password, user.password);
+    console.log("Password match:", isMatch); // Debugging log
     if (!isMatch) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
+
 
     // ✅ generate JWT with ROLE
     const token = jwt.sign(
@@ -67,4 +69,3 @@ exports.login = async (req, res) => {
     res.status(500).json({ message: "Login failed", error: err.message });
   }
 };
-  
